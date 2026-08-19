@@ -1,0 +1,109 @@
+<!-- =========================================================
+     menu.html — Barre latérale (sidebar) escamotable
+     Styles : menu.css (chargé depuis base.html)
+     ========================================================= -->
+<nav id="menu-interne" class="bg-dark sidebar-hover shadow">
+
+    <!-- En-tête de la sidebar (icône hamburger + label) -->
+    <div class="d-flex align-items-center p-3 border-bottom border-secondary"
+         style="height: 70px; background: #0a0a0a;">
+        <i class="fas fa-bars fa-lg text-danger" style="width: 30px; text-align: center;"></i>
+        <span class="menu-label ml-3 font-weight-bold text-white text-uppercase"
+              style="letter-spacing: 2px;">Menu</span>
+    </div>
+
+    <div class="p-3">
+
+        <!-- Photo de profil (visible uniquement si connecté) -->
+        <div class="text-center mb-4 profile-section">
+            {% if user.is_authenticated %}
+                <img src="{{ user.profile.image.url }}"
+                     class="rounded-circle border border-danger shadow-sm"
+                     style="width: 45px; height: 45px; object-fit: cover; transition: 0.3s;">
+                <div class="small text-white-50 mt-2 username-text font-weight-bold">
+                    {{ user.username }}
+                </div>
+            {% else %}
+                <div class="py-2">
+                    <i class="fas fa-user-circle fa-2x text-secondary"></i>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Liens de navigation -->
+        <ul class="nav flex-column">
+
+            <li class="nav-item mb-3">
+                <a href="{% url 'catalogue:welcome' %}"
+                   class="nav-link text-white-50 p-0 d-flex align-items-center hover-red">
+                    <i class="fas fa-home fa-fw"></i>
+                    <span class="menu-label ml-3">Accueil</span>
+                </a>
+            </li>
+
+            <li class="nav-item mb-3">
+                <a href="{% url 'catalogue:show_index' %}"
+                   class="nav-link text-white-50 p-0 d-flex align-items-center hover-red">
+                    <i class="fas fa-ticket-alt fa-fw"></i>
+                    <span class="menu-label ml-3">Spectacles</span>
+                </a>
+            </li>
+
+            <hr class="border-secondary my-3" style="opacity: 0.2;">
+
+            {% if user.is_authenticated %}
+
+                <li class="nav-item mb-3">
+                    <a href="{% url 'catalogue:profile' %}"
+                       class="nav-link text-info p-0 d-flex align-items-center hover-blue">
+                        <i class="fas fa-user-cog fa-fw"></i>
+                        <span class="menu-label ml-3">Mon profil</span>
+                    </a>
+                </li>
+
+                {% if user.is_staff %}
+                <li class="nav-item mb-3">
+                    <a href="{% url 'admin:index' %}"
+                       class="nav-link text-warning p-0 d-flex align-items-center hover-gold"
+                       target="_blank">
+                        <i class="fas fa-user-shield fa-fw"></i>
+                        <span class="menu-label ml-3">Administration</span>
+                    </a>
+                </li>
+                {% endif %}
+
+                <!-- Déconnexion via POST (sécurité CSRF) -->
+                <li class="nav-item mt-4">
+                    <form action="{% url 'logout' %}" method="post" class="m-0">
+                        {% csrf_token %}
+                        <button type="submit"
+                                class="btn btn-link text-danger p-0 border-0 d-flex align-items-center"
+                                style="text-decoration: none; width: 100%; text-align: left; transition: 0.3s;">
+                            <i class="fas fa-power-off fa-fw"></i>
+                            <span class="menu-label ml-3 font-weight-bold">Quitter</span>
+                        </button>
+                    </form>
+                </li>
+
+            {% else %}
+
+                <li class="nav-item mb-3">
+                    <a href="{% url 'login' %}"
+                       class="nav-link text-white-50 p-0 d-flex align-items-center hover-red">
+                        <i class="fas fa-sign-in-alt fa-fw"></i>
+                        <span class="menu-label ml-3">Connexion</span>
+                    </a>
+                </li>
+
+                <li class="nav-item mb-3">
+                    <a href="{% url 'catalogue:signup' %}"
+                       class="nav-link text-white-50 p-0 d-flex align-items-center hover-red">
+                        <i class="fas fa-user-plus fa-fw"></i>
+                        <span class="menu-label ml-3">Inscription</span>
+                    </a>
+                </li>
+
+            {% endif %}
+        </ul>
+    </div>
+</nav>

@@ -1,0 +1,46 @@
+{% extends 'catalogue/base.html' %}
+{% load static %}
+
+{% block title %}Accueil — PickShow{% endblock %}
+
+{% block stylesheets %}
+<!-- Styles spécifiques à la page d'accueil (animation rideau) -->
+<link rel="stylesheet" href="{% static 'css/welcome.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Scène de théâtre avec rideaux animés -->
+<div class="theater-viewport">
+    <div class="stage-background"></div>
+
+    <!-- Rideaux gauche et droite -->
+    <div class="curtain-container">
+        <div class="curtain left-curtain"></div>
+        <div class="curtain right-curtain"></div>
+    </div>
+
+    <!-- Contenu révélé après l'ouverture des rideaux -->
+    <div class="reveal-content">
+        <h1 class="main-title">PROJET</h1>
+        <h1 class="main-title text-danger">RÉSERVATIONS</h1>
+        <p class="hero-lead">LE SPECTACLE COMMENCE ICI</p>
+
+        <!-- Citation aléatoire (API DummyJSON) -->
+        {% if citation %}
+        <div class="citation-box mt-4">
+            <p class="citation-text">« {{ citation }} »</p>
+            <p class="citation-author">— {{ auteur }}</p>
+        </div>
+        {% endif %}
+
+        <a href="{% url 'catalogue:show_index' %}" class="btn-theatre mt-4">
+            PRENDRE PLACE <i class="fas fa-mask ml-2"></i>
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<!-- Animation d'ouverture du rideau -->
+<script src="{% static 'js/welcome.js' %}"></script>
+{% endblock %}
